@@ -1,0 +1,9 @@
+{
+  "name": "travel-ops-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Travel dashboard with globe UI and flight board",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

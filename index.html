@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Ops Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grid-bg"></div>
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Travel Hacker Command</p>
+          <h1>Mission Dashboard</h1>
+        </div>
+        <div class="chips">
+          <div class="chip"><span class="dot pulse"></span>Live</div>
+          <div class="chip" id="geoStatus">Geo: unklar</div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="map-panel">
+          <div id="map" class="world-map">
+            <svg id="worldSvg" aria-label="Stilisierte Weltkarte"></svg>
+          </div>
+        </section>
+
+        <section class="bottom-panels">
+          <section class="panel controls">
+            <h2>Mission Input</h2>
+            <p class="muted">Erst Standort, dann Ziel auswaehlen.</p>
+            <button id="locateBtn" class="btn primary">Standort verwenden</button>
+
+            <label>Ausgewaehltes Land</label>
+            <div id="selectedCountry" class="selected-country">Noch kein Land ausgewaehlt</div>
+
+            <label for="citySelect">Stadt (beliebte Reiseziele, >=500k Einwohner)</label>
+            <select id="citySelect" disabled>
+              <option value="">Erst ein Land auf der Weltkugel waehlen ...</option>
+            </select>
+
+            <label for="cityInput">Oder Zielstadt direkt eingeben</label>
+            <div class="city-input-row">
+              <input
+                id="cityInput"
+                type="text"
+                placeholder="z. B. Shanghai, Cape Town, Lima"
+              />
+              <button id="citySearchBtn" class="btn">Setzen</button>
+            </div>
+
+            <div class="button-row">
+              <button id="simulateBtn" class="btn">Trip simulieren</button>
+              <button id="resetBtn" class="btn ghost">Reset</button>
+            </div>
+            <p id="feedback" class="muted small"></p>
+          </section>
+
+          <section class="panel intel">
+            <h2>Mission Intel</h2>
+            <div class="metrics">
+              <div class="metric"><span>Start</span><strong id="startLabel">-</strong></div>
+              <div class="metric"><span>Ziel</span><strong id="destLabel">-</strong></div>
+              <div class="metric"><span>Distanz</span><strong id="distanceLabel">-</strong></div>
+              <div class="metric"><span>Abflug</span><strong id="departureLabel">-</strong></div>
+              <div class="metric"><span>Status</span><strong id="statusLabel">Awaiting input</strong></div>
+            </div>
+
+            <h3>Top Hostels (Mock)</h3>
+            <ul id="hostelList" class="hostel-list"></ul>
+          </section>
+        </section>
+
+        <section class="panel flight-panel">
+          <div class="flight-top">
+            <div>
+              <h2>One-Way Deal Board</h2>
+              <p class="muted small">Stadt im Board klicken, dann springt die Ansicht zum Globus</p>
+            </div>
+            <div class="flight-filters">
+              <label for="continentSelect">Kontinent</label>
+              <select id="continentSelect">
+                <option value="ALL">Alle</option>
+                <option value="EUROPE">Europa</option>
+                <option value="ASIA">Asien</option>
+                <option value="NORTH_AMERICA">Nordamerika</option>
+                <option value="SOUTH_AMERICA">Suedamerika</option>
+                <option value="AFRICA">Afrika</option>
+                <option value="OCEANIA">Ozeanien</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="board-wrap">
+            <div class="board-head">
+              <span>DESTINATION</span>
+              <span>AIRPORT</span>
+              <span>KONTINENT</span>
+              <span>ONE-WAY</span>
+              <span>ABFLUG</span>
+              <span>TREND</span>
+            </div>
+            <div id="dealBoard" class="board-body"></div>
+          </div>
+          <div class="detail-wrap">
+            <h3 id="flightTableTitle">Flight Table</h3>
+            <div class="detail-head">
+              <span>DATUM</span>
+              <span>ZEIT</span>
+              <span>ONE-WAY</span>
+              <span>TREND</span>
+            </div>
+            <div id="flightTableBody" class="detail-body"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="./providers/flights.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
